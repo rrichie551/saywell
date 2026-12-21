@@ -13,6 +13,8 @@ appId: com.saywellapp.app
     element:
       id: "size-largest"
     direction: DOWN
+    visibilityPercentage: 100
+    centerElement: true
 - tapOn:
     id: "size-largest"
 - takeScreenshot: 02-text-size
@@ -89,6 +91,14 @@ appId: com.saywellapp.app
     id: "open-settings"
 - assertVisible:
     id: "settings-upgrade"
+# Center rows before tapping: on phones with on-screen buttons, a row under the button bar
+# would send the tap to the Home button instead.
+- scrollUntilVisible:
+    element:
+      id: "settings-contrast"
+    direction: DOWN
+    visibilityPercentage: 100
+    centerElement: true
 - tapOn:
     id: "settings-contrast"
 - takeScreenshot: 10-settings
@@ -96,6 +106,8 @@ appId: com.saywellapp.app
     element:
       id: "settings-privacy"
     direction: DOWN
+    visibilityPercentage: 100
+    centerElement: true
 - tapOn:
     id: "settings-privacy"
 - assertVisible:
