@@ -91,23 +91,24 @@ export function IconButton({ icon, label, onPress, testID, filled }: { icon: Ico
 }
 
 /** A big square-ish action: icon above a word. Used for Copy, Share and Read aloud. */
-export function Action({ icon, label, onPress, testID, active }: { icon: IconName; label: string; onPress: () => void; testID?: string; active?: boolean }) {
+export function Action({ icon, label, onPress, testID, active, compact }: { icon: IconName; label: string; onPress: () => void; testID?: string; active?: boolean; compact?: boolean }) {
   const { colors, type } = useApp();
   return (
     <Pressable testID={testID} accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ selected: Boolean(active) }} onPress={onPress}
-      style={({ pressed }) => [st.action, { backgroundColor: active ? colors.accentSoft : colors.surface, borderColor: active ? colors.accent : colors.line }, pressed && { backgroundColor: colors.sunken }]}>
-      <Icon name={icon} color={active ? colors.accent : colors.ink} size={Math.round(type.label * 1.45)} />
-      <Text maxFontSizeMultiplier={1.3} numberOfLines={1} adjustsFontSizeToFit style={{ fontFamily: fonts.bold, fontSize: type.small, color: active ? colors.accent : colors.ink, marginTop: 6 }}>{label}</Text>
+      style={({ pressed }) => [st.action, compact && { minHeight: 66, paddingVertical: 6 }, { backgroundColor: active ? colors.accentSoft : colors.surface, borderColor: active ? colors.accent : colors.line }, pressed && { backgroundColor: colors.sunken }]}>
+      <Icon name={icon} color={active ? colors.accent : colors.ink} size={Math.round(type.label * (compact ? 1.2 : 1.45))} />
+      <Text maxFontSizeMultiplier={1.3} numberOfLines={1} adjustsFontSizeToFit style={{ fontFamily: fonts.bold, fontSize: type.small, color: active ? colors.accent : colors.ink, marginTop: compact ? 2 : 6 }}>{label}</Text>
     </Pressable>
   );
 }
 
-export function Screen({ children, scroll = true, testID, footer, padTop = true }: { children: React.ReactNode; scroll?: boolean; testID?: string; footer?: React.ReactNode; padTop?: boolean }) {
+export function Screen({ children, scroll = true, testID, footer, header, padTop = true }: { children: React.ReactNode; scroll?: boolean; testID?: string; footer?: React.ReactNode; header?: React.ReactNode; padTop?: boolean }) {
   const { colors } = useApp();
   const ins = useSafeAreaInsets();
   const inner = <View style={st.column}>{children}</View>;
   return (
     <View testID={testID} style={{ flex: 1, backgroundColor: colors.bg, paddingTop: padTop ? ins.top : 0 }}>
+      {header ? <View style={st.columnNoGrow}>{header}</View> : null}
       {scroll ? (
         <ScrollView contentContainerStyle={{ flexGrow: 1, paddingBottom: footer ? space.lg : ins.bottom + space.xl }} keyboardShouldPersistTaps="handled">{inner}</ScrollView>
       ) : <View style={{ flex: 1 }}>{inner}</View>}

@@ -83,10 +83,6 @@ appId: com.saywellapp.app
     element:
       id: "paywall-discount"
     direction: DOWN
-- scrollUntilVisible:
-    element:
-      id: "paywall-close"
-    direction: UP
 - tapOn:
     id: "paywall-close"
 - tapOn:

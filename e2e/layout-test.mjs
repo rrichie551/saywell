@@ -12,7 +12,7 @@ fs.mkdirSync(outDir, { recursive: true });
 
 const DEVICES = [
   ['iphone-se', 375, 667, 2], ['iphone-13-mini', 375, 812, 3], ['iphone-16', 393, 852, 3], ['iphone-16-pro-max', 440, 956, 3],
-  ['android-small', 360, 640, 2], ['pixel-8', 412, 915, 2.6], ['galaxy-fold-closed', 344, 882, 3],
+  ['android-small', 360, 640, 2], ['nexus-4', 384, 640, 2], ['pixel-8', 412, 915, 2.6], ['galaxy-fold-closed', 344, 882, 3],
   ['ipad-mini', 744, 1133, 2], ['ipad-pro-13', 1024, 1366, 2], ['android-tablet', 800, 1280, 2], ['phone-landscape', 852, 393, 3],
 ];
 const SCREENS = [
@@ -94,5 +94,6 @@ for (const [dname, w, h, dpr] of DEVICES) {
 await browser.close();
 server.close();
 console.log(`${checks} screen checks across ${DEVICES.length} sizes`);
+
 if (failures.length) { console.log('FAILURES:\n' + [...new Set(failures)].join('\n')); process.exit(1); }
 console.log('All layouts OK');

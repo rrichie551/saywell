@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit",
     "check": "tsc --noEmit && jest",
     "export:web": "EXPO_OFFLINE=1 expo export --platform web --output-dir dist-web",
-    "e2e": "npm run export:web && cd e2e && npm install --silent && node e2e.mjs ../dist-web && node layout-test.mjs ../dist-web ../dist-shots"
+    "e2e": "npm run export:web && cd e2e && npm install --silent && node e2e.mjs ../dist-web && node layout-test.mjs ../dist-web ../dist-shots",
+    "postinstall": "node scripts/postinstall.js"
   },
   "dependencies": {
     "@expo-google-fonts/atkinson-hyperlegible": "^0.4.1",

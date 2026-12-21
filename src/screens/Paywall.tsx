@@ -70,18 +70,20 @@ export default function Paywall({ source }: { source: PaywallSource }) {
     </>
   );
 
-  return (
-    <Screen testID="paywall" footer={footer}>
-      <View style={st.top}>
-        <Pressable testID="paywall-close" accessibilityRole="button" accessibilityLabel="Not now. Close." onPress={back} hitSlop={8}
-          style={({ pressed }) => [st.close, { borderColor: colors.line, backgroundColor: pressed ? colors.sunken : colors.surface }]}>
-          <Icon name="close" color={colors.ink} size={22} />
-          <Text maxFontSizeMultiplier={1.3} style={{ fontFamily: fonts.bold, fontSize: type.small, color: colors.ink }}>Not now</Text>
-        </Pressable>
-      </View>
+  const closeBar = (
+    <View style={st.top}>
+      <Pressable testID="paywall-close" accessibilityRole="button" accessibilityLabel="Not now. Close." onPress={back} hitSlop={8}
+        style={({ pressed }) => [st.close, { borderColor: colors.line, backgroundColor: pressed ? colors.sunken : colors.surface }]}>
+        <Icon name="close" color={colors.ink} size={22} />
+        <Text maxFontSizeMultiplier={1.3} style={{ fontFamily: fonts.bold, fontSize: type.small, color: colors.ink }}>Not now</Text>
+      </Pressable>
+    </View>
+  );
 
-      <Text maxFontSizeMultiplier={1.2} style={{ fontFamily: fonts.bold, fontSize: 15, letterSpacing: 1.2, color: colors.accent, marginTop: -space.lg }}>SAYWELL PRO</Text>
-      <Title testID="paywall-title" style={{ marginTop: space.xs, maxWidth: '86%' }}>{copy.title}</Title>
+  return (
+    <Screen testID="paywall" footer={footer} header={closeBar}>
+      <Text maxFontSizeMultiplier={1.2} style={{ fontFamily: fonts.bold, fontSize: 15, letterSpacing: 1.2, color: colors.accent, marginTop: space.xs }}>SAYWELL PRO</Text>
+      <Title testID="paywall-title" style={{ marginTop: space.xs }}>{copy.title}</Title>
       <Small style={{ marginTop: space.xs, color: colors.inkSoft }}>{copy.sub}</Small>
 
       <View style={{ gap: 8, marginTop: space.md }}>
@@ -149,7 +151,7 @@ export default function Paywall({ source }: { source: PaywallSource }) {
 }
 
 const st = StyleSheet.create({
-  top: { flexDirection: 'row', justifyContent: 'flex-end', paddingTop: space.sm },
+  top: { flexDirection: 'row', justifyContent: 'flex-end', paddingTop: space.sm, paddingBottom: space.xs },
   close: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: TOUCH - 4, paddingHorizontal: 16, borderRadius: radius.pill, borderWidth: 1.5 },
   benefit: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   check: { width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },

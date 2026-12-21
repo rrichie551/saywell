@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Alert, Platform, Share, StyleSheet, TextInput, View } from 'react-native';
+import { Alert, Platform, Share, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { friendlyDate } from '../core';
@@ -12,6 +12,7 @@ export default function NoteScreen({ id }: { id: string }) {
   const app = useApp();
   const { colors, type, data, back } = app;
   const ins = useSafeAreaInsets();
+  const compact = useWindowDimensions().height < 760;
   const note = data.notes.find((n) => n.id === id);
   const [text, setText] = useState(note?.text ?? '');
   const [reading, setReading] = useState(false);
@@ -59,11 +60,11 @@ export default function NoteScreen({ id }: { id: string }) {
             style={{ flex: 1, fontFamily: fonts.body, fontSize: type.transcript, lineHeight: Math.round(type.transcript * 1.5), color: colors.ink, padding: space.lg, minHeight: 160 }}
           />
         </View>
-        <Small style={{ marginTop: space.sm }}>Tap the words to fix them with the keyboard.</Small>
+        {!compact ? <Small style={{ marginTop: space.sm }}>Tap the words to fix them with the keyboard.</Small> : null}
         <View style={st.actions}>
-          <Action testID="note-copy" icon="copy" label="Copy" onPress={async () => { try { await Clipboard.setStringAsync(text.trim()); app.showToast('Copied. Now paste it anywhere.'); app.markDelivered(); } catch { app.showToast('Sorry, that didn’t copy. Please try again.'); } }} />
-          <Action testID="note-share" icon="share" label="Share" onPress={async () => { try { const r = await Share.share({ message: text.trim() }); if (r.action !== Share.dismissedAction) app.markDelivered(); } catch { /* closed */ } }} />
-          <Action testID="note-read" icon={reading ? 'pause' : 'speaker'} label={reading ? 'Stop' : 'Listen'} active={reading}
+          <Action compact={compact} testID="note-copy" icon="copy" label="Copy" onPress={async () => { try { await Clipboard.setStringAsync(text.trim()); app.showToast('Copied. Now paste it anywhere.'); app.markDelivered(); } catch { app.showToast('Sorry, that didn’t copy. Please try again.'); } }} />
+          <Action compact={compact} testID="note-share" icon="share" label="Share" onPress={async () => { try { const r = await Share.share({ message: text.trim() }); if (r.action !== Share.dismissedAction) app.markDelivered(); } catch { /* closed */ } }} />
+          <Action compact={compact} testID="note-read" icon={reading ? 'pause' : 'speaker'} label={reading ? 'Stop' : 'Listen'} active={reading}
             onPress={() => { if (reading) { stopReading(); setReading(false); } else { setReading(true); readAloud(text, data.prefs.lang, data.prefs.readSlow, () => setReading(false)); } }} />
         </View>
         <View style={{ paddingBottom: ins.bottom + space.md, paddingTop: space.md }}>

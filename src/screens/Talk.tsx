@@ -10,7 +10,7 @@ import { readAloud, stopReading } from '../components/readAloud';
 import { useDictation } from '../components/useDictation';
 import type { SpeechError } from '../platform/speech';
 import { useApp } from '../state/AppContext';
-import { Action, Body, Button, Card, Hero, IconButton, LinkButton, Small } from '../ui/kit';
+import { Action, Body, Button, Card, Hero, IconButton, LinkButton, Small, Title } from '../ui/kit';
 import { Icon, Mark } from '../ui/Icon';
 import { fonts, radius, space, TOUCH } from '../ui/theme';
 
@@ -139,7 +139,8 @@ export default function Talk() {
 
   const landscape = width > height && height < 600;
   const compact = height < 760;
-  const micSize = landscape ? Math.round(Math.min(120, height * 0.3)) : compact ? Math.round(Math.max(96, Math.min(118, height * 0.15))) : Math.round(Math.max(112, Math.min(150, width * 0.34, height * 0.17)));
+  const tiny = height < 700;
+  const micSize = landscape ? Math.round(Math.min(120, height * 0.3)) : tiny ? 88 : compact ? Math.round(Math.max(96, Math.min(118, height * 0.15))) : Math.round(Math.max(112, Math.min(150, width * 0.34, height * 0.17)));
   const label = dict.listening ? 'Tap to stop' : hasText ? 'Keep talking' : 'Tap to talk';
   const secsLeftNow = Math.max(0, budgetRef.current - dict.elapsed);
   const showNudge = !isPro && hasText && !dict.listening && data.prefs.delivered >= 1 && !data.prefs.valueNudgeShown;
@@ -147,13 +148,15 @@ export default function Talk() {
   const textArea = (
     <View style={{ flex: 1, minHeight: 0 }}>
       {!hasText && !dict.listening ? (
-        <View testID="talk-empty" style={{ flex: 1, justifyContent: 'center', paddingBottom: space.lg }}>
-          <Hero>{greeting(now)}</Hero>
-          <Body soft style={{ marginTop: space.md, maxWidth: 520 }}>Tap the big button and say what you'd like to write. Saywell types it for you.</Body>
-          <View style={[s.tip, { backgroundColor: colors.sunken }]}>
-            <Small>Try saying “new line” or “question mark” as you talk.</Small>
-          </View>
-        </View>
+        <ScrollView testID="talk-empty" contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', paddingVertical: space.md }}>
+          {tiny ? <Title>{greeting(now)}</Title> : <Hero>{greeting(now)}</Hero>}
+          <Body soft style={{ marginTop: tiny ? space.sm : space.md, maxWidth: 520 }}>Tap the big button and say what you'd like to write. Saywell types it for you.</Body>
+          {!tiny ? (
+            <View style={[s.tip, { backgroundColor: colors.sunken }]}>
+              <Small>Try saying “new line” or “question mark” as you talk.</Small>
+            </View>
+          ) : null}
+        </ScrollView>
       ) : (
         <View style={{ flex: 1, marginTop: space.xs }}>
           <View style={s.metaRow}>
@@ -181,9 +184,9 @@ export default function Talk() {
           {!dict.listening ? (
             <>
               <View style={s.actions}>
-                <Action testID="copy" icon="copy" label="Copy" onPress={copy} />
-                <Action testID="share" icon="share" label="Share" onPress={share} />
-                <Action testID="read" icon={reading ? 'pause' : 'speaker'} label={reading ? 'Stop' : 'Listen'} onPress={read} active={reading} />
+                <Action compact={compact} testID="copy" icon="copy" label="Copy" onPress={copy} />
+                <Action compact={compact} testID="share" icon="share" label="Share" onPress={share} />
+                <Action compact={compact} testID="read" icon={reading ? 'pause' : 'speaker'} label={reading ? 'Stop' : 'Listen'} onPress={read} active={reading} />
               </View>
               <View style={s.links}>
                 <LinkButton testID="edit" label="Fix a word" onPress={() => draft && go({ name: 'note', id: draft.id })} />
@@ -201,7 +204,7 @@ export default function Talk() {
   </>);
   const micArea = (
     <View style={landscape ? { width: micSize * 1.7, alignItems: 'center', justifyContent: 'center', paddingBottom: ins.bottom } : { alignItems: 'center', paddingBottom: ins.bottom + space.xs }}>
-      <MicButton listening={dict.listening} level={dict.level} onPress={toggle} size={micSize} room={compact ? 1.3 : 1.55} label={label}
+      <MicButton listening={dict.listening} level={dict.level} onPress={toggle} size={micSize} room={tiny ? 1.22 : compact ? 1.3 : 1.55} label={label}
         hint={dict.listening ? 'Stops listening and saves your note' : 'Starts listening. Speak, and your words appear as text.'} />
       {!notice && showNudge && !landscape ? (
         <Card testID="value-nudge" style={{ marginTop: space.xs, paddingVertical: space.sm, paddingHorizontal: space.md, alignSelf: 'stretch' }}>
