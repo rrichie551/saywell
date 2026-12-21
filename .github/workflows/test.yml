@@ -121,24 +121,34 @@ jobs:
   ios-simulator:
     name: iOS simulators (iPhone SE, iPhone 16 Pro Max, iPad)
     runs-on: macos-15
-    timeout-minutes: 75
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
+      - name: Use Xcode 26.2 (Expo SDK 58 needs Xcode 26 / Swift 6.2)
+        run: |
+          ls -d /Applications/Xcode*.app
+          # 26.3's Swift compiler rejects a concurrency pattern in expo-modules-jsi 58.0.24, so use 26.2.
+          XC=$(ls -d /Applications/Xcode_26.2*.app 2>/dev/null | sort -V | tail -1)
+          [ -n "$XC" ] || XC=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          if [ -z "$XC" ]; then echo "::error::No Xcode 26 on this runner"; exit 1; fi
+          sudo xcode-select -s "$XC"
+          xcodebuild -version
       - run: npm ci
       - run: npx expo prebuild --platform ios --no-install
       - name: Install pods
         working-directory: ios
         run: pod install --repo-update
       - name: Build for simulator (Release)
+        # Ad-hoc signed ("-"): an unsigned simulator app has no keychain access, so secure storage fails.
         run: |
           set -o pipefail
           xcodebuild -workspace ios/Saywell.xcworkspace -scheme Saywell -configuration Release \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath ios/build \
-            CODE_SIGNING_ALLOWED=NO build > xcodebuild.log 2>&1 || { grep -nE "error:|Error|failed|FAILED" xcodebuild.log | grep -v "^.*note:" | head -60; tail -60 xcodebuild.log; exit 1; }
+            CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER= build > xcodebuild.log 2>&1 || { grep -nE -A12 "error:|FAILED" xcodebuild.log | grep -v "note:" | head -120; tail -60 xcodebuild.log; exit 1; }
           tail -5 xcodebuild.log
       - name: Install Maestro
         run: |
@@ -152,8 +162,13 @@ jobs:
           echo "Runtime: $RUNTIME"
           mkdir -p shots
           status=0
-          for TYPE in iPhone-SE-3rd-generation iPhone-16-Pro-Max iPad-Pro-13-inch-M4; do
-            UDID=$(xcrun simctl create "$TYPE" "com.apple.CoreSimulator.SimDeviceType.$TYPE" "$RUNTIME" || true)
+          # The newest 13-inch iPad Pro this Xcode knows (its id changes with each chip generation).
+          IPAD=$(xcrun simctl list devicetypes -j | jq -r '[.devicetypes[] | select(.name | test("^iPad Pro 13")) | .identifier] | last // empty')
+          [ -n "$IPAD" ] || IPAD=$(xcrun simctl list devicetypes -j | jq -r '[.devicetypes[] | select(.name | test("^iPad")) | .identifier] | last // empty')
+          echo "iPad type: $IPAD"
+          for ID in com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro-Max "$IPAD"; do
+            TYPE=${ID##*.}
+            UDID=$(xcrun simctl create "$TYPE" "$ID" "$RUNTIME" || true)
             if [ -z "$UDID" ]; then echo "::warning::Device type $TYPE not available"; continue; fi
             xcrun simctl boot "$UDID"
             xcrun simctl bootstatus "$UDID" -b

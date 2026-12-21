@@ -9,6 +9,10 @@ appId: com.saywellapp.app
 - takeScreenshot: 01-welcome
 - tapOn:
     id: "welcome-next"
+- scrollUntilVisible:
+    element:
+      id: "size-largest"
+    direction: DOWN
 - tapOn:
     id: "size-largest"
 - takeScreenshot: 02-text-size
@@ -79,6 +83,10 @@ appId: com.saywellapp.app
     element:
       id: "paywall-discount"
     direction: DOWN
+- scrollUntilVisible:
+    element:
+      id: "paywall-close"
+    direction: UP
 - tapOn:
     id: "paywall-close"
 - tapOn:
