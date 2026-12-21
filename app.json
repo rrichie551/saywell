@@ -1,0 +1,63 @@
+{
+  "expo": {
+    "name": "Saywell",
+    "slug": "saywell",
+    "scheme": "saywell",
+    "version": "1.0.0",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F4EFE6",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F4EFE6"
+    },
+    "ios": {
+      "bundleIdentifier": "com.saywellapp.app",
+      "supportsTablet": true,
+      "buildNumber": "1",
+      "config": { "usesNonExemptEncryption": false },
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "Saywell uses the microphone to hear what you say and type it for you. It listens only while you tap the big button.",
+        "NSSpeechRecognitionUsageDescription": "Saywell turns your voice into words. Your iPhone does this on the phone when it can; otherwise Apple's speech service does it, the same as keyboard dictation."
+      },
+      "privacyManifests": {
+        "NSPrivacyTracking": false,
+        "NSPrivacyTrackingDomains": [],
+        "NSPrivacyCollectedDataTypes": []
+      }
+    },
+    "android": {
+      "package": "com.saywellapp.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#F4EFE6",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "allowBackup": true,
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": { "favicon": "./assets/favicon.png", "bundler": "metro" },
+    "plugins": [
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Saywell uses the microphone to hear what you say and type it for you. It listens only while you tap the big button.",
+          "speechRecognitionPermission": "Saywell turns your voice into words. Your iPhone does this on the phone when it can; otherwise Apple's speech service does it, the same as keyboard dictation.",
+          "androidSpeechServicePackages": ["com.google.android.googlequicksearchbox", "com.google.android.as", "com.google.android.tts"]
+        }
+      ],
+      "expo-font",
+      "expo-localization",
+      "expo-mail-composer"
+    ],
+    "extra": { "eas": { "projectId": "" } }
+  }
+}

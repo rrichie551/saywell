@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saywell: Easy Voice Typing for Older Adults | Just talk, we write it down</title>
+  <meta name="description" content="Saywell is a simple voice typing app for older adults and anyone who finds typing hard. Tap one big button, talk, and your words appear in big, clear text. No account, no ads, notes stay on your phone.">
+  <link rel="canonical" href="https://saywell.app/">
+  <meta name="theme-color" content="#F4EFE6">
+  <link rel="icon" href="assets/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Saywell">
+  <meta property="og:title" content="Saywell: Just talk. Saywell writes it down.">
+  <meta property="og:description" content="Voice typing made simple, for older adults and anyone who finds typing hard. One big button, big clear text, no account, notes stay on your phone.">
+  <meta property="og:url" content="https://saywell.app/">
+  <meta property="og:image" content="https://saywell.app/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Saywell app showing a big talk button and a note written in large, clear text.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Saywell: Just talk. Saywell writes it down.">
+  <meta name="twitter:description" content="Voice typing made simple. One big button, big clear text, no account, notes stay on your phone.">
+  <meta name="twitter:image" content="https://saywell.app/assets/og.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&amp;display=swap">
+  <link rel="stylesheet" href="styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Saywell: Easy Voice Typing",
+    "alternateName": "Saywell",
+    "url": "https://saywell.app/",
+    "image": "https://saywell.app/assets/icon.png",
+    "screenshot": "https://saywell.app/assets/shot-1.png",
+    "description": "A simple voice typing app for older adults and anyone who finds typing hard. Tap one big button, talk, and your words appear in big, clear text. Copy, share, or listen. No account, no ads, notes stay on your phone.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "iOS, Android",
+    "inLanguage": ["en", "es", "fr", "de", "it", "pt-BR", "nl", "hi", "ja", "zh-Hans"],
+    "isAccessibleForFree": true,
+    "accessibilityFeature": ["largePrint", "highContrastDisplay"],
+    "publisher": { "@type": "Organization", "name": "Saywell", "url": "https://saywell.app/", "email": "hello@saywell.app" },
+    "offers": [
+      { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD", "description": "Up to 5 notes a day, each up to 2 minutes of talking." },
+      { "@type": "Offer", "name": "Saywell Pro Monthly", "price": "6.99", "priceCurrency": "USD",
+        "priceSpecification": { "@type": "UnitPriceSpecification", "price": "6.99", "priceCurrency": "USD", "billingDuration": "P1M", "unitCode": "MON" } },
+      { "@type": "Offer", "name": "Saywell Pro Yearly", "price": "39.99", "priceCurrency": "USD", "description": "Includes a 7-day free trial for new subscribers.",
+        "priceSpecification": { "@type": "UnitPriceSpecification", "price": "39.99", "priceCurrency": "USD", "billingDuration": "P1Y", "unitCode": "ANN" } },
+      { "@type": "Offer", "name": "Saywell Pro Lifetime", "price": "79.99", "priceCurrency": "USD", "description": "One payment. No subscription." }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Do I need to make an account?", "acceptedAnswer": { "@type": "Answer", "text": "No. There is no account, no password and no sign-up. Open the app and tap the big button." } },
+      { "@type": "Question", "name": "Is Saywell really free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. You can make up to 5 notes a day, each up to 2 minutes of talking, for free, for as long as you like. Copying, sharing, listening and every accessibility setting are always free." } },
+      { "@type": "Question", "name": "Is my voice recorded or sent to you?", "acceptedAnswer": { "@type": "Answer", "text": "No. Saywell never receives your voice or your words and never keeps recordings. Your phone turns speech into text itself when it can. Otherwise Apple's or Google's speech service does it, the same as the microphone on your keyboard. Turn on Only on this phone in Settings to keep it on the phone." } },
+      { "@type": "Question", "name": "Does it work without the internet?", "acceptedAnswer": { "@type": "Answer", "text": "Often, yes. Many recent phones can turn speech into text without the internet for common languages. If yours can't for your language, Saywell needs a connection to Apple's or Google's speech service." } },
+      { "@type": "Question", "name": "Can Saywell type straight into my other apps?", "acceptedAnswer": { "@type": "Answer", "text": "Saywell is not a keyboard. You talk in Saywell, then tap Copy and paste the words anywhere, or tap Share to send them straight to Messages, Mail, WhatsApp and other apps." } },
+      { "@type": "Question", "name": "What if it gets a word wrong?", "acceptedAnswer": { "@type": "Answer", "text": "Speech recognition is very good but not perfect. Tap Fix a word to change anything with the keyboard. Speaking at a normal pace in a quiet room helps." } },
+      { "@type": "Question", "name": "How do I get the accessibility discount?", "acceptedAnswer": { "@type": "Answer", "text": "If you live with a disability or are on a fixed income, email hello@saywell.app or tap Accessibility discount in Settings. We will send you a code for 20% off. No proof needed." } },
+      { "@type": "Question", "name": "What happens after the free week, and how do I cancel?", "acceptedAnswer": { "@type": "Answer", "text": "The yearly plan starts with 7 free days for new subscribers. If you don't cancel at least 24 hours before the week ends, it renews at the yearly price. Cancel any time in your Apple or Google Play account settings." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">
+        <img src="assets/icon.png" alt="" width="40" height="40">
+        Saywell
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#pricing">Pricing</a>
+        <a href="help.html">Help</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <p class="eyebrow">Voice typing made simple</p>
+        <h1 id="hero-title">Just talk. <em>Saywell</em> writes it down.</h1>
+        <p class="lede">One big button. Your words appear in big, clear text, ready to copy into a message or an email. Made for older adults and anyone who finds typing hard.</p>
+        <div class="buttons">
+          <a class="btn" href="#"><small>Download on the</small><span>App Store</span></a>
+          <a class="btn ghost" href="#"><small>Get it on</small><span>Google Play</span></a>
+        </div>
+        <p class="note">Free to use. No account. No ads.</p>
+
+        <div class="stage">
+          <figure class="phone side">
+            <img src="assets/shot-2.png" width="390" height="845" alt="Saywell listening, with spoken words appearing on screen as they are said." loading="lazy">
+          </figure>
+          <figure class="phone">
+            <img src="assets/shot-1.png" width="390" height="845" alt="The Saywell home screen: a large round talk button above a note written in big, clear letters.">
+          </figure>
+          <figure class="phone side">
+            <img src="assets/shot-3.png" width="390" height="845" alt="A finished note with three large buttons: Copy, Share and Listen." loading="lazy">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">How it works</p>
+          <h2 id="how-title">Three steps. Nothing to learn.</h2>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="num" aria-hidden="true">1</span>
+            <h3>Tap the big button</h3>
+            <p>It's large and always in the same place, so it's easy to find and easy to press, even with shaky or sore hands.</p>
+          </li>
+          <li>
+            <span class="num" aria-hidden="true">2</span>
+            <h3>Talk the way you normally would</h3>
+            <p>Your words appear as you speak. Say "comma", "question mark" or "new line" to add punctuation.</p>
+          </li>
+          <li>
+            <span class="num" aria-hidden="true">3</span>
+            <h3>Copy, share, or listen</h3>
+            <p>Paste it into a text or email, send it straight to another app, or have Saywell read it back to you.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section paper" id="who" aria-labelledby="who-title">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">Who it's for</p>
+          <h2 id="who-title">For anyone who would rather <em>say it</em> than type it.</h2>
+          <p class="lede">Phone keyboards are small, and the microphone key is smaller. Saywell puts voice typing front and centre, in text you can actually read.</p>
+        </div>
+        <ul class="rows">
+          <li><strong>Sore or stiff hands</strong><span>Arthritis, repetitive strain or carpal tunnel. Write a whole letter without typing a word.</span></li>
+          <li><strong>A tremor</strong><span>One large button and big controls, at least 56 points, so there's no aiming at tiny keys.</span></li>
+          <li><strong>Low vision</strong><span>Three text sizes, high contrast, and a font designed for low vision. Listen to check what you wrote.</span></li>
+          <li><strong>Dyslexia</strong><span>Say it, then hear it read back. Fix any word with the keyboard.</span></li>
+          <li><strong>After a stroke</strong><span>Works with one hand. Most of the time, you only press one button.</span></li>
+          <li><strong>Older adults</strong><span>No account, no settings to wade through, no clutter. Just the button and your words.</span></li>
+          <li><strong>Families and carers</strong><span>Set it up once on a parent's phone. Then they can keep in touch on their own.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="accessibility" aria-labelledby="a11y-title">
+      <div class="wrap">
+        <div class="head center">
+          <p class="eyebrow">Easy to see, easy to use</p>
+          <h2 id="a11y-title">Built for comfort, not for show.</h2>
+          <p class="lede">Every screen is designed to be read at a glance and used without fuss.</p>
+        </div>
+
+        <div class="specimen" role="img" aria-label="Examples of the three text sizes and high-contrast mode">
+          <div><span class="aa l">Aa</span><small>Large</small></div>
+          <div><span class="aa xl">Aa</span><small>Larger</small></div>
+          <div><span class="aa xxl">Aa</span><small>Largest</small></div>
+          <div class="contrast"><span class="aa">Aa</span><small>High contrast</small></div>
+        </div>
+
+        <div class="grid3">
+          <div class="card">
+            <h3>A font made for low vision</h3>
+            <p>Atkinson Hyperlegible was designed by the Braille Institute so letters like I, l and 1 are easy to tell apart.</p>
+          </div>
+          <div class="card">
+            <h3>Big, forgiving buttons</h3>
+            <p>Every control is at least 56 points, with generous space around it.</p>
+          </div>
+          <div class="card">
+            <h3>Read aloud, slowly if you like</h3>
+            <p>Tap Listen to hear any note. Turn on the slow option for a calmer pace.</p>
+          </div>
+          <div class="card">
+            <h3>Screen reader friendly</h3>
+            <p>Clear labels for VoiceOver on iPhone and TalkBack on Android.</p>
+          </div>
+          <div class="card">
+            <h3>Calm on the eyes</h3>
+            <p>Saywell respects Reduce Motion, so nothing slides or bounces if you'd rather it didn't.</p>
+          </div>
+          <div class="card">
+            <h3>15 languages</h3>
+            <p>English, Spanish, French, German, Italian, Portuguese, Dutch, Hindi, Japanese and Chinese, with regional versions of English and Spanish.</p>
+          </div>
+        </div>
+        <p class="free-line">Accessibility features are always free.</p>
+      </div>
+    </section>
+
+    <section class="section pine" id="privacy" aria-labelledby="privacy-title">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Where your words go</p>
+          <h2 id="privacy-title">Your words stay yours.</h2>
+          <p class="lede">No account, no ads, no tracking. Saywell never receives your voice or your words.</p>
+        </div>
+        <ol class="flow">
+          <li>
+            <span class="step">You speak</span>
+            <h3>Your phone listens</h3>
+            <p>Only while you've tapped the big button. Nothing is recorded or kept.</p>
+          </li>
+          <li>
+            <span class="step">Speech becomes text</span>
+            <h3>On your phone, when it can</h3>
+            <p>Otherwise Apple's or Google's speech service does it, the same as your keyboard's microphone.</p>
+          </li>
+          <li>
+            <span class="step">You keep the words</span>
+            <h3>Saved only on your phone</h3>
+            <p>Your notes never leave your phone unless you copy or share them.</p>
+          </li>
+        </ol>
+        <ul class="promises">
+          <li>No account or sign-up</li>
+          <li>No ads and no tracking</li>
+          <li>No recordings stored, by anyone at Saywell</li>
+          <li>"Only on this phone" keeps speech recognition on the device</li>
+        </ul>
+        <p class="muted small" style="margin-top:40px">Read the full <a href="privacy.html">privacy policy</a>, written in plain English.</p>
+      </div>
+    </section>
+
+    <section class="section" id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <div class="head center">
+          <p class="eyebrow">Pricing</p>
+          <h2 id="pricing-title">Free for everyday notes. <em>Pro</em> when you want more.</h2>
+          <p class="lede">Start free, with no time limit. Upgrade only if you need to.</p>
+        </div>
+
+        <div class="plans">
+          <div class="plan">
+            <span class="tag quiet">Always free</span>
+            <h3>Free</h3>
+            <p class="price">$0</p>
+            <p class="per">No time limit</p>
+            <ul>
+              <li>5 notes a day</li>
+              <li>Up to 2 minutes each</li>
+              <li>Copy, share and listen</li>
+              <li>Every accessibility setting</li>
+            </ul>
+          </div>
+          <div class="plan featured">
+            <span class="tag">First week free</span>
+            <h3>Pro Yearly</h3>
+            <p class="price">$39.99</p>
+            <p class="per">a year, about $3.33 a month</p>
+            <ul>
+              <li>Everything in Pro</li>
+              <li>7 days free for new subscribers</li>
+              <li>Cancel any time</li>
+            </ul>
+          </div>
+          <div class="plan">
+            <span class="tag quiet">No subscription</span>
+            <h3>Pro Lifetime</h3>
+            <p class="price">$79.99</p>
+            <p class="per">once</p>
+            <ul>
+              <li>Everything in Pro</li>
+              <li>Pay one time, yours to keep</li>
+            </ul>
+          </div>
+          <div class="plan">
+            <span class="tag quiet">Flexible</span>
+            <h3>Pro Monthly</h3>
+            <p class="price">$6.99</p>
+            <p class="per">a month</p>
+            <ul>
+              <li>Everything in Pro</li>
+              <li>Cancel any time</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="pro-list"><strong>Saywell Pro includes:</strong> unlimited notes, notes up to 30 minutes long, search all your notes, and save all your notes to one file.</p>
+
+        <div class="discount">
+          <span class="pct" aria-hidden="true">20%</span>
+          <div>
+            <h3>Accessibility discount</h3>
+            <p>If you live with a disability or are on a fixed income, email <a href="mailto:hello@saywell.app?subject=Accessibility%20discount%20for%20Saywell">hello@saywell.app</a> or tap "Accessibility discount" in the app's Settings. We'll send you a code for 20% off. No proof needed, and no questions about your health. <a href="help.html#discount">How it works</a>.</p>
+          </div>
+        </div>
+
+        <p class="fine">Prices shown in US dollars; the app shows the price in your currency before you buy. Payment is made through your Apple or Google Play account. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period, and you can cancel any time in your account settings. See the <a href="terms.html">terms</a>.</p>
+      </div>
+    </section>
+
+    <section class="section paper" id="faq" aria-labelledby="faq-title">
+      <div class="narrow">
+        <div class="head">
+          <p class="eyebrow">Questions</p>
+          <h2 id="faq-title">Good to know</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Do I need to make an account?</summary>
+            <div class="answer"><p>No. There is no account, no password and no sign-up. Open the app and tap the big button.</p></div>
+          </details>
+          <details>
+            <summary>Is Saywell really free?</summary>
+            <div class="answer"><p>Yes. You can make up to 5 notes a day, each up to 2 minutes of talking, for free, for as long as you like. Copying, sharing, listening and every accessibility setting are always free.</p></div>
+          </details>
+          <details>
+            <summary>Is my voice recorded or sent to you?</summary>
+            <div class="answer"><p>No. Saywell never receives your voice or your words and never keeps recordings. Your phone turns speech into text itself when it can. Otherwise Apple's or Google's speech service does it, the same as the microphone on your keyboard. Turn on "Only on this phone" in Settings to keep it on the phone.</p></div>
+          </details>
+          <details>
+            <summary>Does it work without the internet?</summary>
+            <div class="answer"><p>Often, yes. Many recent phones can turn speech into text without the internet for common languages. If yours can't for your language, Saywell needs a connection to Apple's or Google's speech service.</p></div>
+          </details>
+          <details>
+            <summary>Can Saywell type straight into my other apps?</summary>
+            <div class="answer"><p>Saywell is not a keyboard. You talk in Saywell, then tap Copy and paste the words anywhere, or tap Share to send them straight to Messages, Mail, WhatsApp and other apps.</p></div>
+          </details>
+          <details>
+            <summary>What if it gets a word wrong?</summary>
+            <div class="answer"><p>Speech recognition is very good but not perfect. Tap "Fix a word" to change anything with the keyboard. Speaking at a normal pace in a quiet room helps.</p></div>
+          </details>
+          <details>
+            <summary>How do I get the accessibility discount?</summary>
+            <div class="answer"><p>If you live with a disability or are on a fixed income, email <a href="mailto:hello@saywell.app">hello@saywell.app</a> or tap "Accessibility discount" in Settings. We will send you a code for 20% off. No proof needed. <a href="help.html#discount">More about the discount</a>.</p></div>
+          </details>
+          <details>
+            <summary>What happens after the free week, and how do I cancel?</summary>
+            <div class="answer"><p>The yearly plan starts with 7 free days for new subscribers. If you don't cancel at least 24 hours before the week ends, it renews at the yearly price. Cancel any time in your Apple or Google Play account settings. <a href="help.html#cancel">Step-by-step help</a>.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section closing" aria-labelledby="closing-title">
+      <div class="wrap">
+        <h2 id="closing-title">Say it well. <em>Saywell.</em></h2>
+        <p class="lede" style="margin-inline:auto">Free to try, with nothing to set up.</p>
+        <div class="buttons">
+          <a class="btn" href="#"><small>Download on the</small><span>App Store</span></a>
+          <a class="btn ghost" href="#"><small>Get it on</small><span>Google Play</span></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; 2026 [Your company name]. Saywell.</p>
+      <nav aria-label="Footer">
+        <a href="help.html">Help</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="mailto:hello@saywell.app">hello@saywell.app</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

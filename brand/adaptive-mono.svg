@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <mask id="m"><rect width="1024" height="1024" fill="#fff"/>
+    <g transform="translate(512 512) scale(0.62) translate(-512 -494)">
+      <rect x="362" y="380" width="300" height="38" rx="19" fill="#000"/><rect x="362" y="470" width="196" height="38" rx="19" fill="#000"/><rect x="582" y="458" width="28" height="62" rx="14" fill="#000"/>
+    </g></mask>
+  <g mask="url(#m)" transform="translate(512 512) scale(0.62) translate(-512 -494)">
+    <path d="M232 452c0-139 125-236 280-236s280 97 280 236-125 236-280 236c-30 0-59-3-86-10L276 772l40-140c-53-46-84-108-84-180z" fill="#fff"/>
+  </g>
+</svg>

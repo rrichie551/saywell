@@ -1,0 +1,99 @@
+# Runs on iOS simulators and Android emulators in GitHub Actions.
+# The test build (EXPO_PUBLIC_E2E=1) uses a pretend recognizer and pretend purchases, so no microphone is needed.
+appId: com.saywellapp.app
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "welcome-next"
+- takeScreenshot: 01-welcome
+- tapOn:
+    id: "welcome-next"
+- tapOn:
+    id: "size-largest"
+- takeScreenshot: 02-text-size
+- tapOn:
+    id: "welcome-next"
+- takeScreenshot: 03-microphone
+- tapOn:
+    id: "allow-mic"
+- runFlow:
+    when:
+      visible: "Allow"
+    commands:
+      - tapOn: "Allow"
+- runFlow:
+    when:
+      visible: "While using the app"
+    commands:
+      - tapOn: "While using the app"
+- extendedWaitUntil:
+    visible:
+      id: "mic"
+    timeout: 15000
+- takeScreenshot: 04-home
+- tapOn:
+    id: "mic"
+- extendedWaitUntil:
+    visible:
+      id: "timer"
+    timeout: 10000
+- waitForAnimationToEnd:
+    timeout: 2500
+- takeScreenshot: 05-listening
+- tapOn:
+    id: "mic"
+- extendedWaitUntil:
+    visible:
+      id: "copy"
+    timeout: 10000
+- assertVisible:
+    id: "transcript"
+- takeScreenshot: 06-note
+- tapOn:
+    id: "copy"
+- assertVisible:
+    id: "value-nudge"
+- tapOn:
+    id: "nudge-close"
+- tapOn:
+    id: "open-notes"
+- assertVisible:
+    id: "note-row"
+- takeScreenshot: 07-notes
+- tapOn:
+    id: "note-row"
+- assertVisible:
+    id: "note-text"
+- takeScreenshot: 08-edit
+- tapOn:
+    id: "note-done"
+- tapOn:
+    id: "back"
+- tapOn:
+    id: "quota"
+- assertVisible:
+    id: "paywall-buy"
+- takeScreenshot: 09-paywall
+- scrollUntilVisible:
+    element:
+      id: "paywall-discount"
+    direction: DOWN
+- tapOn:
+    id: "paywall-close"
+- tapOn:
+    id: "open-settings"
+- assertVisible:
+    id: "settings-upgrade"
+- tapOn:
+    id: "settings-contrast"
+- takeScreenshot: 10-settings
+- scrollUntilVisible:
+    element:
+      id: "settings-privacy"
+    direction: DOWN
+- tapOn:
+    id: "settings-privacy"
+- assertVisible:
+    id: "speech-where"
+- takeScreenshot: 11-privacy
